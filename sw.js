@@ -1,5 +1,5 @@
-const V="ms-v1",SHELL=["./","index.html","manifest.webmanifest","config.js","icons/icon-192.png","icons/icon-512.png"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
+const V="ms-v3",SHELL=["./","index.html","style.css","app.js","manifest.webmanifest","config.js","logo.png"];
+self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",e=>{
  const r=e.request,u=new URL(r.url);
